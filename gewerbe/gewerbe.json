@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Nightale GmbH",
+    "branche": "Spieleentwicklung",
+    "inhaber_person_id": 101,
+    "status": "aktiv"
+  },
+  {
+    "id": 2,
+    "name": "Yilmaz's Dönerladen",
+    "branche": "Gastronomie",
+    "inhaber_person_id": 102,
+    "status": "aktiv"
+  },
+  {
+    "id": 3,
+    "name": "Bäckerei Schmidt",
+    "branche": "Lebensmittelhandwerk",
+    "inhaber_person_id": 102,
+    "status": "inaktiv"
+  }
+]

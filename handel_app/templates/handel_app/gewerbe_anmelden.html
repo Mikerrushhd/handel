@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gewerbeanmeldung</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body class="portal-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <h2>Gewerbeportal</h2>
+
+            <nav>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_dashboard">Dashboard</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_uebersicht/">Gewerbeübersicht</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_anmelden/" class="active">Gewerbe anmelden</a>
+		<a href="#">Subventionen</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/kita/">Kita</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/schule/">Schule</a>
+                <a href="#">Steuererklaerung</a>
+		<a href="#">Bussgelder</a>
+                <a href="#">Steuern</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/portal/">Zurück zum Staatsportal</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2>Gewerbeanmeldung</h2>
+
+                <div class="user-info">
+                    {{ user_name }}
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <h1>Eigenes Gewerbe anmelden</h1>
+
+                <p>
+                    Fülle das folgende Formular aus,
+                    um dein Gewerbe zu gründen.
+                </p>
+
+            </section>
+
+            <section class="form-container">
+
+                <h2>Angaben zum Gewerbe</h2>
+
+                <form method="post"
+                      action="/gewerbe/anmelden/">
+
+                    {% csrf_token %}
+
+                    <!-- Gewerbename -->
+
+                    <div class="form-group">
+
+                        <label for="gewerbename">
+                            Gewerbename *
+                        </label>
+
+                        <input type="text"
+                               id="gewerbename"
+                               name="gewerbename"
+                               placeholder="Name deines Gewerbes"
+                               required>
+
+                    </div>
+
+                    <!-- Gewerbe-Chef -->
+
+                    <div class="form-group">
+
+                        <label for="gewerbechef">
+                            Gewerbe-Chef
+                        </label>
+
+                        <input type="text"
+                               id="gewerbechef"
+                               value="{{ user_name }}"
+                               readonly>
+
+                        <small>
+                            Du wirst automatisch als
+                            Gewerbe-Chef eingetragen.
+                        </small>
+
+                    </div>
+
+                    <!-- Startkapital -->
+
+                    <div class="form-group">
+
+                        <label for="startkapital">
+                            Startkapital in Euro *
+                        </label>
+
+                        <input type="number"
+                               id="startkapital"
+                               name="startkapital"
+                               min="0"
+                               step="0.01"
+                               placeholder="z. B. 10000"
+                               required>
+
+                    </div>
+
+                    <!-- Gehalt -->
+
+                    <div class="form-group">
+
+                        <label for="gehalt">
+                            Monatliches Gehalt pro Mitarbeiter
+                            in Euro *
+                        </label>
+
+                        <input type="number"
+                               id="gehalt"
+                               name="gehalt"
+                               min="0"
+                               step="0.01"
+                               placeholder="z. B. 2000"
+                               required>
+
+                    </div>
+
+                    <!-- Hinweis -->
+
+                    <div class="info-box">
+
+                        <strong>Hinweis:</strong>
+
+                        Das festgelegte Gehalt gilt für
+                        alle Mitarbeiter einschließlich
+                        des Gewerbe-Chefs und kann nach
+                        der Gründung nicht mehr geändert
+                        werden.
+
+                    </div>
+
+                    <p class="required-info">
+                        * Pflichtfelder
+                    </p>
+
+                    <!-- Aktionen -->
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-button">
+
+                            Gewerbe anmelden
+
+                        </button>
+
+                        <a href="/gewerbe/"
+                           class="secondary-button">
+
+                            Abbrechen
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

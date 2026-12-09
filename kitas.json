@@ -1,0 +1,5 @@
+[
+  {"name": "MusterKita", "kinder": 12, "mitarbeiter": 4, "gehalt": 2000, "status": "Aktiv"},
+  {"name": "TechKita",   "kinder": 30, "mitarbeiter": 8, "gehalt": 2500, "status": "Aktiv"},
+  {"name": "GreenKita",  "kinder": 15, "mitarbeiter": 3, "gehalt": 1800, "status": "Aktiv"}
+]

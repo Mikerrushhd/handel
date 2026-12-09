@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gewerbeportal</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2>Gewerbeportal</h2>
+
+            <nav>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_dashboard" class="active">Dashboard</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_uebersicht/">Gewerbeübersicht</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_anmelden/">Gewerbe anmelden</a>
+		<a href="#">Subventionen</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/kita/">Kita</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/schule/">Schule</a>
+                <a href="#">Steuererklaerung</a>
+		<a href="#">Bussgelder</a>
+                <a href="#">Steuern</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/portal/">Zurück zum Staatsportal</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Dashboard</h2>
+                <div class="user-info">
+                    {{ user_name }}
+                </div>
+            </header>
+
+            <section class="welcome">
+                <h1>Willkommen, Max!</h1>
+                <p>Hier findest du eine Übersicht deiner Arbeit.</p>
+            </section>
+
+            <section class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Mein Arbeitsplatz</h3>
+                    <p>MusterGewerbe</p>
+                </div>
+
+                <div class="card">
+                    <h3>Gehalt</h3>
+                    <p>2.000 €</p>
+                </div>
+
+            </section>
+
+            <section class="content-section">
+                <h2>Mitarbeiter verwalten</h2>
+                <section>
+                <table>
+                <thead>
+                <tr>
+                    <th>Mitarbeiter</th>
+                    <th>Geh Arbeiten!</th>
+                    <th>Kuendigen?</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>{{ name mitarbeiter </td>
+                    <td>
+                        <a href=""><button class="status-active">ARBEITEN!</button></a>
+                    </td>
+                    <td>
+                        <a href=""><button class="status-closed">Kuendigen!</button></a>
+                    </td>
+                </tr>
+                </tbody>
+                </table>
+                </section>
+ 
+                
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

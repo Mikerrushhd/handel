@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gewerbeportal - Bürger</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body class="portal-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <h2>Gewerbeportal</h2>
+
+            <nav>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_dashboard" class="active">Dashboard</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_uebersicht/">Gewerbeübersicht</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_anmelden/">Gewerbe anmelden</a>
+		<a href="#">Subventionen</a>
+                <a href="#">Kita</a>
+		<a href="#">Schule</a>
+                <a href="#">Steuererklaerung</a>
+		<a href="#">Bussgelder</a>
+                <a href="#">Steuern</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/portal/">Zurück zum Staatsportal</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2>Dashboard</h2>
+
+                <div class="user-info">
+                    {{ user_name }}
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <h1>Willkommen, {{ user_name }}!</h1>
+
+                <p>
+                    Hier findest du deine Möglichkeiten
+                    rund um Gewerbe und Arbeit.
+                </p>
+
+            </section>
+
+            <section class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Aktive Gewerbe</h3>
+                    <p>12</p>
+                </div>
+
+                <div class="card">
+                    <h3>Beschäftigungsstatus</h3>
+                    <p>Arbeitssuchend</p>
+                </div>
+
+                <div class="card">
+                    <h3>Eigenes Gewerbe</h3>
+                    <p>Nein</p>
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</body>
+</html>

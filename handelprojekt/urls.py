@@ -16,7 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from handel_app import views as app_views
+from django.contrib.staticfiles.urls import staticfiles_urlpatterns
+
+ 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('portal/', app_views.portal, name='portal'),
+    path('gewerbe_dashboard/', app_views.gewerbe_dashboard, name='gewerbe_dashboard'),
+    path('dashboard_MA/', app_views.dashboard_MA, name='dashboard_MA'),
+    path('dashboard_buerger/', app_views.dashboard_buerger, name='dashboard_buerger'),
+    path('gewerbe_uebersicht/', app_views.gewerbe_uebersicht, name='gewerbe_uebersicht'),
+    path('gewerbe_anmelden/', app_views.gewerbe_anmelden, name='gewerbe_anmelden'),
+    path('kita/', app_views.kita, name='kita'),
+   path('schule/', app_views.schule, name='schule'),
 ]
+
+urlpatterns += staticfiles_urlpatterns()

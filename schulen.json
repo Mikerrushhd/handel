@@ -1,0 +1,5 @@
+[
+  {"name": "MusterSchule", "schueler": 250, "lehrer": 18, "gehalt": 3200, "status": "Aktiv"},
+  {"name": "TechSchule",   "schueler": 420, "lehrer": 30, "gehalt": 3600, "status": "Aktiv"},
+  {"name": "GreenSchule",  "schueler": 180, "lehrer": 12, "gehalt": 3000, "status": "Aktiv"}
+]

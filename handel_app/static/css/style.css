@@ -1,0 +1,808 @@
+
+/* =========================
+   GRUNDEINSTELLUNGEN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #263445;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   SEITENLEISTE
+========================= */
+
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    border-right: 1px solid #e5e9ef;
+    padding: 30px 20px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    color: #2563a6;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #64748b;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: #f0f5fa;
+    color: #2563a6;
+}
+
+.sidebar nav a.active {
+    background-color: #eaf2fb;
+    color: #2563a6;
+    font-weight: bold;
+}
+
+
+/* =========================
+   HAUPTBEREICH
+========================= */
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    min-width: 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.user-info {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================
+   WILLKOMMENSBEREICH
+========================= */
+
+.welcome {
+    margin-top: 35px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+}
+
+
+/* =========================
+   DASHBOARD-KARTEN
+========================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #263445;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   LOGIN-SEITE
+========================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f7fa;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.login-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 14px;
+    border: 1px solid #e5e9ef;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.login-card h1 {
+    color: #2563a6;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #2563a6;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    background-color: #2563a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background-color: #1d4f85;
+}
+
+.login-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1em;
+}
+th, td {
+  border: 1px solid #1d4f85;
+  padding: 0.6em;
+  text-align: left;
+}
+
+/* =========================
+   FARBEN DER PORTALBEREICHE
+========================= */
+
+.portal-page {
+    --accent-color: #2563a6;
+    --accent-light: #eaf2fb;
+}
+
+.portal-page .sidebar h2 {
+    color: var(--accent-color);
+}
+
+.portal-page .sidebar nav a:hover,
+.portal-page .sidebar nav a.active {
+    background-color: var(--accent-light);
+    color: var(--accent-color);
+}
+
+
+/* =========================
+   SCHNELLZUGRIFF MIT LINKS
+========================= */
+
+.portal-page .quick-actions a {
+    display: inline-block;
+    background-color: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 15px 20px;
+    color: var(--accent-color);
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.portal-page .quick-actions a:hover {
+    background-color: var(--accent-light);
+    border-color: var(--accent-color);
+}
+
+
+/* =========================
+   GEMEINSAME STARTSEITE
+========================= */
+
+.portal-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portal-card {
+    display: block;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #e5e9ef;
+    border-top: 4px solid var(--accent-color);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #263445;
+    transition: 0.2s;
+}
+
+.portal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.portal-card h3 {
+    color: var(--accent-color);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.portal-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.portal-card span {
+    display: block;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.personen-card {
+    --accent-color: #966a0d;
+}
+
+.kita-card {
+    --accent-color: #27866b;
+}
+
+.schule-card {
+    --accent-color: #8055ad;
+}
+
+.gewerbe-card {
+    --accent-color: #2563a6;
+}
+
+.bank-card {
+    --accent-color: #8a2a19;
+}
+
+.infrastruktur-card {
+    --accent-color: #a62591;
+}
+
+@media (max-width: 1100px) {
+    .portal-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .portal-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   DASHBOARD-TEXTE
+========================= */
+
+.portal-page .card {
+    min-width: 0;
+}
+
+.portal-page .card p {
+    overflow-wrap: anywhere;
+    font-size: clamp(16px, 1.5vw, 25px);
+}
+
+
+/* =========================
+   SUCHE UND FILTER
+========================= */
+
+.filter-section {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: 2px solid var(--accent-color, #2563a6);
+    outline-offset: 1px;
+}
+
+
+/* =========================
+   PRIMÄRER BUTTON
+========================= */
+
+.primary-button {
+    background-color: var(--accent-color, #2563a6);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    filter: brightness(0.9);
+}
+
+
+/* =========================
+   TABELLEN
+========================= */
+
+.table-container {
+    background-color: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-table th {
+    background-color: #edf1f6;
+    color: #263445;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.data-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #e5e9ef;
+    font-size: 14px;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+
+/* =========================
+   TABELLENBUTTONS
+========================= */
+
+.table-button {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    color: var(--accent-color, #2563a6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.table-button:hover {
+    background-color: var(--accent-light, #eaf2fb);
+    border-color: var(--accent-color, #2563a6);
+}
+
+
+/* =========================
+   STATUSANZEIGEN
+========================= */
+
+.status-active {
+    display: inline-block;
+    background-color: #eaf6f0;
+    color: #27866b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-closed {
+    display: inline-block;
+    background-color: #fce8e8;
+    color: #b91c1c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.muted-text {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE FILTER Gewerbeuebersicht
+========================= */
+
+@media (max-width: 700px) {
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   ZURÜCK-LINK
+========================= */
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--accent-color, #2563a6);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   DEAKTIVIERTE BUTTONS  Gewerbedetails
+========================= */
+
+.primary-button:disabled {
+    background-color: #dce3eb;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.primary-button:disabled:hover {
+    filter: none;
+}
+
+
+/* =========================
+   FORMULARE
+========================= */
+
+.form-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #e5e9ef;
+    border-radius: 12px;
+    max-width: 800px;
+}
+
+.form-container h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #263445;
+    background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--accent-color, #2563a6);
+    outline-offset: 1px;
+}
+
+.form-group input[readonly] {
+    background-color: #f5f7fa;
+    color: #64748b;
+}
+
+.form-group small {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   HINWEISBOX
+========================= */
+
+.info-box {
+    background-color: var(--accent-light, #eaf2fb);
+    color: var(--accent-color, #2563a6);
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.required-info {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   FORMULARAKTIONEN
+========================= */
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.secondary-button {
+    display: inline-block;
+    background-color: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 12px 25px;
+    color: #64748b;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.secondary-button:hover {
+    background-color: #f5f7fa;
+    color: #263445;
+}
+
+
+/* =========================
+   RESPONSIVE FORMULARE Gewerbe anmelden
+========================= */
+
+@media (max-width: 700px) {
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        width: 100%;
+    }
+
+}
+
+
+
+
+/* =========================
+   ROTE AKTIONSBUTTONS
+========================= */
+
+.danger-outline-button {
+    background-color: #ffffff;
+    color: #b91c1c;
+    border: 1px solid #e5b8b8;
+    border-radius: 6px;
+    padding: 9px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.danger-outline-button:hover {
+    background-color: #fce8e8;
+    border-color: #b91c1c;
+}
+
+
+/* =========================
+   TABELLENHINWEIS
+========================= */
+
+.table-hint {
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}

@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gewerbeübersicht</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body class="portal-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <h2>Gewerbeportal</h2>
+
+            <nav>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_dashboard">Dashboard</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_uebersicht/" class="active">Gewerbeübersicht</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_anmelden/">Gewerbe anmelden</a>
+		<a href="#">Subventionen</a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/kita/">Kita</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/schule/">Schule</a>
+                <a href="#">Steuererklaerung</a>
+		<a href="#">Bussgelder</a>
+                <a href="#">Steuern</a>
+		<a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/portal/">Zurück zum Staatsportal</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2>Gewerbeübersicht</h2>
+
+                <div class="user-info">
+                    {{ user_name }}
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <h1>Alle Gewerbe entdecken</h1>
+
+                <p>
+                    Finde ein passendes Gewerbe und
+                    informiere dich über deine Möglichkeiten.
+                </p>
+
+            </section>
+
+            <!-- Suche und Filter -->
+
+            <section class="filter-section">
+
+                <form method="get"
+                      action="/gewerbe/uebersicht/"
+                      class="filter-form">
+
+                    <div class="filter-group">
+
+                        <label for="suche">
+                            Gewerbename
+                        </label>
+
+                        <input type="search"
+                               id="suche"
+                               name="suche"
+                               placeholder="Gewerbe suchen ...">
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="gehalt">
+                            Mindestgehalt
+                        </label>
+
+                        <select id="gehalt" name="gehalt">
+                            <option value="">Alle Gehälter</option>
+                            <option value="1000">Ab 1.000 Euro</option>
+                            <option value="1500">Ab 1.500 Euro</option>
+                            <option value="2000">Ab 2.000 Euro</option>
+                            <option value="2500">Ab 2.500 Euro</option>
+                            <option value="3000">Ab 3.000 Euro</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select id="status" name="status">
+                            <option value="">Alle Status</option>
+                            <option value="aktiv">Aktiv</option>
+                            <option value="geschlossen">
+                                Geschlossen
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Suchen
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Gewerbetabelle -->
+
+            <section class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Gewerbename</th>
+                            <th>Gewerbe-Chef</th>
+                            <th>Mitarbeiter</th>
+                            <th>Gehalt</th>
+                            <th>Status</th>
+                            <th>Aktion</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>MusterGewerbe</td>
+                            <td>Max Musterfrau</td>
+                            <td>4</td>
+                            <td>2.000 Euro</td>
+                            <td>
+                                <span class="status-active">
+                                    Aktiv
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/gewerbe/details/1/"
+                                   class="table-button">
+                                    Bewerben
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>TechSolutions</td>
+                            <td>Max Muster</td>
+                            <td>8</td>
+                            <td>2.500 Euro</td>
+                            <td>
+                                <span class="status-active">
+                                    Aktiv
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/gewerbe/details/2/"
+                                   class="table-button">
+                                    Bewerben
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>GreenMarket</td>
+                            <td>Max Mustermann</td>
+                            <td>3</td>
+                            <td>1.800 Euro</td>
+                            <td>
+                                <span class="status-active">
+                                    Aktiv
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/gewerbe/details/3/"
+                                   class="table-button">
+                                    Bewerben
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>CityService</td>
+                            <td>Muster Max</td>
+                            <td>0</td>
+                            <td>1.500 Euro</td>
+                            <td>
+                                <span class="status-closed">
+                                    Geschlossen
+                                </span>
+                            </td>
+                            <td>
+                                <span class="muted-text">
+                                    Nicht verfügbar
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

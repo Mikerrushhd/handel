@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Staatsportal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body class="portal-page">
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <h2>Staatsportal</h2>
+
+            <nav>
+                <a href="/portal/" class="active">
+                    Dashboard
+                </a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fe31:58cc]:8000/dashboard/">
+                    Deine Person
+                </a>
+                
+                
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/kita/">
+                    Kita
+                </a>
+
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/schule/">
+                    Schule
+                </a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fef5:fcd8]:8000/gewerbe_uebersicht/">
+                    Gewerbe &amp; Arbeit
+                </a>
+                <a href="/bankeregister/">
+                    Bank
+                </a>
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fe58:5aaf]:8000">
+                    Infrastruktur
+                </a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2>Dashboard</h2>
+
+                <div class="user-info">
+                    {{ user_name }}
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <h1>Willkommen, {{ user_name }}!</h1>
+
+                <p>
+                    Hier findest du alle Bereiche
+                    unseres Staatsportals.
+                </p>
+
+            </section>
+
+            <section class="portal-cards">
+
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fe31:58cc]:8000/dashboard/"
+                   class="portal-card personen-card">
+
+                    <h3>Deine Person</h3>
+
+                    <p>
+                        Hier findest du alle deine persönlichen Daten.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+            
+                <a href="/kita/"
+                   class="portal-card kita-card">
+
+                    <h3>Kita</h3>
+
+                    <p>
+                        Kinder anmelden sowie Betreuung
+                        und Betreuungskosten einsehen.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+                <a href="/schule/"
+                   class="portal-card schule-card">
+
+                    <h3>Schule</h3>
+
+                    <p>
+                        Schulanmeldung, Schüler
+                        und Klassen einsehen.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+                <a href="/gewerbe_uebersicht/"
+                   class="portal-card gewerbe-card">
+
+                    <h3>Gewerbe &amp; Arbeit</h3>
+
+                    <p>
+                        Gewerbe entdecken, anmelden
+                        und Bewerbungen verwalten.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+                <a href="/bank/"
+                   class="portal-card bank-card">
+
+                    <h3>Bank</h3>
+
+                    <p>
+                        Hier sind deine Bankinformationen.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+                <a href="http://[2001:7c0:2321:0:f816:4eff:fe58:5aaf]:8000"
+                   class="portal-card infrastruktur-card">
+
+                    <h3>Infrastruktur</h3>
+
+                    <p>
+                        Hier kannst du die Infrastruktur einsehen.
+                    </p>
+
+                    <span>Bereich öffnen &rarr;</span>
+
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

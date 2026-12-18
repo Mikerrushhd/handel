@@ -50,6 +50,30 @@
 
             <section class="welcome">
 
+            <!-- Hier sieht man an welcher Kita man angemeldet ist -->
+
+
+                <table class="data-table" style="border-bottom: 1px solid #2563a6; background-color: white;">
+
+                    <thead>
+                        <tr>
+                            <th>Deine Kita</th>
+                            <th>Kita beenden</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>{{ deine.kita.name }}</td>
+                            <td><a href=""><button class="status-active">Beenden</button></a>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+
+                <br>
                 <h1>Alle Kitas entdecken</h1>
 
                 <p>
@@ -59,67 +83,6 @@
 
             </section>
 
-            <!-- Suche und Filter -->
-
-            <section class="filter-section">
-
-                <form method="get"
-                      action="/gewerbe/uebersicht/"
-                      class="filter-form">
-
-                    <div class="filter-group">
-
-                        <label for="suche">
-                            Kitaname
-                        </label>
-
-                        <input type="search"
-                               id="suche"
-                               name="suche"
-                               placeholder="Kita suchen ...">
-
-                    </div>
-
-                    <div class="filter-group">
-
-                        <label for="gehalt">
-                            Mindestgehalt
-                        </label>
-
-                        <select id="gehalt" name="gehalt">
-                            <option value="">Alle Gehälter</option>
-                            <option value="1000">Ab 1.000 Euro</option>
-                            <option value="1500">Ab 1.500 Euro</option>
-                            <option value="2000">Ab 2.000 Euro</option>
-                            <option value="2500">Ab 2.500 Euro</option>
-                            <option value="3000">Ab 3.000 Euro</option>
-                        </select>
-
-                    </div>
-
-                    <div class="filter-group">
-
-                        <label for="status">
-                            Status
-                        </label>
-
-                        <select id="status" name="status">
-                            <option value="">Alle Status</option>
-                            <option value="aktiv">Aktiv</option>
-                            <option value="geschlossen">
-                                Geschlossen
-                            </option>
-                        </select>
-
-                    </div>
-
-                    <button type="submit" class="primary-button">
-                        Suchen
-                    </button>
-
-                </form>
-
-            </section>
 
             <!-- Kitatabelle -->
 
@@ -130,11 +93,11 @@
                     <thead>
                         <tr>
                             <th>Kitaname</th>
-                            <th>Angemeldete Kinder</th>
+                            <th>Diese Kita besuchen</th>
                             <th>Mitarbeiter</th>
                             <th>Gehalt</th>
                             <th>Status</th>
-                            <th>Aktion</th>
+                            <th>Hier Arbeiten</th>
                         </tr>
                     </thead>
 
@@ -142,14 +105,20 @@
                         {% for kita in kitas %}
                         <tr>
                             <td>{{ kita.name }}</td>
-                            <td>{{ kita.kinder }}</td>
+                            <td><a href="/gewerbe/details/1/"
+                                   class="table-button">
+                                    Anmelden
+                                </a>
+                            </td>
                             <td>{{ kita.mitarbeiter }}</td>
                             <td>{{ kita.gehalt }} Euro</td>
                             <td><span class="status-active">{{ kita.status }}</span></td>
-                            <td><a href="/gewerbe/details/1/"
-                                   class="table-button">
-                                    Bewerben
-                                </a>
+                            <td>
+
+                                <form method="post" action="{% url 'kita_bewerben' kita.strassenId %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="table-button">Bewerben</button>
+                                </form                            
                             </td>
                         </tr>
                         {% empty %}

@@ -1,5 +1,37 @@
 [
-  {"name": "MusterKita", "kinder": 12, "mitarbeiter": 4, "gehalt": 2000, "status": "Aktiv"},
-  {"name": "TechKita",   "kinder": 30, "mitarbeiter": 8, "gehalt": 2500, "status": "Aktiv"},
-  {"name": "GreenKita",  "kinder": 15, "mitarbeiter": 3, "gehalt": 1800, "status": "Aktiv"}
+    {
+        "strassenId": "S001",
+        "name": "Kita Hauptstraße",
+        "gehalt": 2200,
+        "status": "Aktiv",
+        "mitarbeiter": 2
+    },
+    {
+        "strassenId": "S002",
+        "name": "Kita Bahnhofstraße",
+        "gehalt": 2200,
+        "status": "Aktiv",
+        "mitarbeiter": 1
+    },
+    {
+        "strassenId": "S003",
+        "name": "Kita Schulstraße",
+        "gehalt": 2200,
+        "status": "Aktiv",
+        "mitarbeiter": 1
+    },
+    {
+        "strassenId": "S004",
+        "name": "Kita Industriestraße",
+        "gehalt": 2200,
+        "status": "Aktiv",
+        "mitarbeiter": 0
+    },
+    {
+        "strassenId": "S005",
+        "name": "Kita Landstraße L1",
+        "gehalt": 2200,
+        "status": "Aktiv",
+        "mitarbeiter": 0
+    }
 ]

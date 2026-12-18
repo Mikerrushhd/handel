@@ -30,7 +30,10 @@ urlpatterns = [
     path('gewerbe_uebersicht/', app_views.gewerbe_uebersicht, name='gewerbe_uebersicht'),
     path('gewerbe_anmelden/', app_views.gewerbe_anmelden, name='gewerbe_anmelden'),
     path('kita/', app_views.kita, name='kita'),
-   path('schule/', app_views.schule, name='schule'),
+    path("kita/bewerben/<str:strassen_id>/", app_views.kita_bewerben, name="kita_bewerben"),
+    path('schule/', app_views.schule, name='schule'),
+    path("schule/bewerben/<str:strassen_id>/", app_views.schule_bewerben, name="schule_bewerben"),
+    
 ]
 
 urlpatterns += staticfiles_urlpatterns()
